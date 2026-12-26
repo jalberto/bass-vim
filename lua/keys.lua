@@ -1,12 +1,7 @@
 local function map(mode, lhs, rhs, opts)
-  local keys = require("lazy.core.handler").handlers.keys
-  ---@cast keys LazyKeysHandler
-  -- do not create the keymap if a lazy keys handler exists
-  if not keys.active[keys.parse({ lhs, mode = mode }).id] then
-    opts = opts or {}
-    opts.silent = opts.silent ~= false
-    vim.keymap.set(mode, lhs, rhs, opts)
-  end
+  opts = opts or {}
+  opts.silent = opts.silent ~= false
+  vim.keymap.set(mode, lhs, rhs, opts)
 end
 
 local NS = { noremap = true, silent = true }
@@ -25,8 +20,8 @@ map("n", "k", "v:count == 0 ? 'gk' : 'k'", { expr = true, silent = true })
 -- map("n", "<A-k>", "<C-w>k", { desc = "Go to upper window" })
 -- map("n", "<A-l>", "<C-w>l", { desc = "Go to right window" })
 map('n', '<tab><tab>', '<C-w>w', { desc = "Cycle buffers" })
-map({ 'n', 'i' }, '<C-h>', ':tabprevious<cr>', { desc = 'Go to prev Tab' })
-map({ 'n', 'i' }, '<C-l>', ':tabnext<cr>', { desc = 'Go to next Tab' })
+map('n', '<C-h>', '<cmd>tabprevious<cr>', { desc = 'Go to prev Tab' })
+map('n', '<C-l>', '<cmd>tabnext<cr>', { desc = 'Go to next Tab' })
 
 -- Resize window using <alt> arrow keys
 map("n", "<A-Up>", "<cmd>resize +2<cr>", { desc = "Increase window height" })
@@ -70,9 +65,3 @@ map('n', '<Leader>dbl', ':g/^$/d<CR>:nohls<CR>', { desc = "Delete Blank Lines" }
 map('n', '<Leader>gg', 'ggVG', { desc = 'Select all' })
 
 map('n', '<Leader>jq', ":%!jq '.'<CR>", { desc = 'Beurify json' })
-
--- -- Undo
--- vim.api.nvim_set_keymap('n', '<leader>u', '<cmd>UndotreeToggle<cr>', NS)
-
--- Don't touch unnamed register when pasting over visual selection
--- map("x", "p", function() return 'pgv"' .. vim.v.register .. "y" end, { remap = false, expr = true })

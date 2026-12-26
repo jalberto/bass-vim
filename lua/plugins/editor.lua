@@ -16,13 +16,6 @@ return {
       retirementAgeMins = 10,
     },
   },
-  {
-    'echasnovski/mini.comment',
-    version = '*',
-    config = function()
-      require('mini.comment').setup()
-    end,
-  },
   -- file explorer
   {
     'echasnovski/mini.files',
@@ -103,17 +96,6 @@ return {
       end
       vim.keymap.set({'n', 'x', 'o'}, 's',  '<Plug>(leap-forward-to)')
       vim.keymap.set({'n', 'x', 'o'}, 'S',  '<Plug>(leap-backward-to)')
-    end,
-  },
-
-  -- highlighting other uses of the word under the cursor
-  -- <a-n> & <a-p>
-  {
-    'RRethy/vim-illuminate',
-    event = { 'BufReadPost', 'BufNewFile' },
-    opts = { delay = 300 },
-    config = function(_, opts)
-      require('illuminate').configure(opts)
     end,
   },
 

@@ -8,27 +8,6 @@ vim.api.nvim_create_autocmd({ 'FocusGained', 'TermClose', 'TermLeave' }, {
   command = 'checktime',
 })
 
--- Auto reload vimrc
-vim.api.nvim_create_autocmd('BufWritePost', {
-  pattern = 'init.lua,.vimrc,init.vim',
-  command = 'so $MYVIMRC',
-})
-
--- when numbering is on, toggle relative to active buffer
--- vim.api.nvim_create_autocmd({"BufEnter", "FocusGained", "InsertLeave", "WinEnter", "CmdlineLeave"}, {
---   pattern = "*",
---   group = augroup('numbertoggle'),
---   desc = "turn relative number on",
---   command = 'if &nu | set rnu | endif'
--- })
--- -- vim.api.nvim_create_autocmd({'BufLeave', 'FocusLost','InsertEnter','WinLeave'}, {
--- vim.api.nvim_create_autocmd({"BufLeave", "FocusLost", "InsertEnter", "WinLeave", "CmdlineEnter"}, {
---   pattern = "*",
---   group = augroup('numbertoggle'),
---   desc = "turn relative number off",
---   command = 'if &nu | set nornu | endif'
--- })
-
 -- Auto highlite current panel
 vim.api.nvim_create_autocmd({ 'WinEnter' }, {
   group = augroup('activefocus'),
@@ -45,7 +24,7 @@ vim.api.nvim_create_autocmd({ 'WinLeave' }, {
 vim.api.nvim_create_autocmd('TextYankPost', {
   group = augroup('highlight_yank'),
   callback = function()
-    vim.highlight.on_yank({ higroup = 'IncSearch', timeout = 200, on_visual = true })
+    vim.hl.on_yank({ higroup = 'IncSearch', timeout = 200, on_visual = true })
   end,
 })
 

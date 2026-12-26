@@ -5,7 +5,7 @@ require('options')
 
 -- Initialize Lazy.nvim (plugin manager)
 local lazypath = vim.fn.stdpath('data') .. '/lazy/lazy.nvim'
-if not vim.loop.fs_stat(lazypath) then
+if not vim.uv.fs_stat(lazypath) then
   vim.fn.system({
     'git',
     'clone',
@@ -21,7 +21,7 @@ vim.opt.rtp:prepend(lazypath)
 local lazy_opts = {
   defaults = { lazy = true },
   checker = { enabled = false },
-  colorscheme = 'jastyle',
+  install = { colorscheme = { 'jastyle' } },
   change_detection = {
     notify = false,
   },
@@ -70,11 +70,7 @@ end
 
 -- Load plugins from 'lua/plugins.lua' and 'lua/plugins/*.lua'
 lazy.setup('plugins', lazy_opts)
-
--- Set colorscheme
-vim.opt.termguicolors = true
--- No fixed background: Neovim asks the terminal, so it follows light and dark.
-pcall(vim.cmd.colorscheme, 'jastyle')
+pcall(vim.cmd.colorscheme, 'jastyle') -- light or dark: Neovim asks the terminal
 
 -- Load keymaps and autocommands after all plugins are loaded
 vim.api.nvim_create_autocmd('User', {

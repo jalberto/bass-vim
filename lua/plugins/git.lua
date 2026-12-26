@@ -4,7 +4,6 @@ return {
     'lewis6991/gitsigns.nvim',
     event = { 'BufReadPre', 'BufNewFile' },
     opts = {
-      watch_gitdir = { interval = 2000 },
       on_attach = function(bufnr)
         local gitsigns = require('gitsigns')
 
@@ -42,11 +41,6 @@ return {
         end)
         map('n', '<leader>hR', gitsigns.reset_buffer, { desc = 'git Reset buffer' })
         map('n', '<leader>hp', gitsigns.preview_hunk, { desc = 'git Hunk Preview' })
-        map('n', '<leader>hb', function()
-          gitsigns.blame_line({ full = true })
-        end, { desc = 'git Hunk Blame' })
-        -- map('n', '<leader>hd', gitsigns.diffthis, {desc = "git Diff"})
-        -- map('n', '<leader>hD', function() gitsigns.diffthis('~') end)
         map('n', '<leader>hd', gitsigns.toggle_deleted, { desc = 'toggle Git delete line' })
         map('n', '<leader>hb', gitsigns.toggle_current_line_blame, { desc = 'toggle Git blame line' })
 
@@ -54,9 +48,6 @@ return {
         map({ 'o', 'x' }, 'ih', ':<C-U>Gitsigns select_hunk<CR>')
       end,
     },
-    config = function(_, opts)
-      require('gitsigns').setup(opts)
-    end,
   },
 
   {

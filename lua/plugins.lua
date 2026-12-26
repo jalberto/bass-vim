@@ -9,9 +9,6 @@ return {
       autoread = true,
       autowrite = true,
     },
-    config = function(_, opts)
-      require('mini.sessions').setup(opts)
-    end,
   },
 
   -- suto toggle relative line number
@@ -20,9 +17,6 @@ return {
   -- makes some plugins dot-repeatable like leap
   { 'tpope/vim-repeat', event = 'VeryLazy' },
 
-  'clones/vim-genutils',
-  'eparreno/vim-l9',
-  'xolox/vim-misc',
   'tpope/vim-sleuth', -- Try to detect correct indentation
 
   {
@@ -30,24 +24,12 @@ return {
     ft = 'markdown',
     opts = {},
     dependencies = { 'nvim-treesitter/nvim-treesitter', 'echasnovski/mini.icons' },
-    config = true,
   },
-  -- {
-  --   "OXY2DEV/markview.nvim",
-  --   ft = 'markdown',
-  --   dependencies = {
-  --     -- "nvim-tree/nvim-web-devicons", -- Used by the code bloxks
-  --   },
-  --
-  --   config = function ()
-  --     require("markview").setup();
-  --   end
-  -- },
   { 'amadeus/vim-mjml', ft = { 'mjml' } },
   { 'andrewstuart/vim-kubernetes', ft = { 'yaml' } },
   { 'towolf/vim-helm', ft = { 'yaml' } },
 
-  { 'tpope/vim-ragtag', ft = 'xml,html' }, -- xml & friends tags helpers
+  { 'tpope/vim-ragtag', ft = { 'xml', 'html' } }, -- xml & friends tags helpers
 
   { 'kevinhwang91/nvim-bqf', ft = 'qf' }, -- Quickfix improvementss
 
@@ -55,6 +37,9 @@ return {
 
   {
     "mason-org/mason-lspconfig.nvim",
+    -- must load at startup: it calls vim.lsp.enable() for installed servers,
+    -- which has to happen before the first buffer's FileType event
+    lazy = false,
     cmd = { 'LspInstall' },
     opts = {
       ensure_installed = { "lua_ls" },

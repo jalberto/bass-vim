@@ -3,24 +3,28 @@ return {
     'folke/snacks.nvim',
     priority = 1000,
     lazy = false,
-    opts = {
-      picker = {
-        matcher = {
-          frecency = true,
-        },
-        actions = require('trouble.sources.snacks').actions,
-        win = {
-          input = {
-            keys = {
-              ['<c-t>'] = {
-                'trouble_open',
-                mode = { 'n', 'i' },
+    -- opts as a function so trouble.nvim is only required when the picker
+    -- actually sets up (keeps trouble lazy-loaded on its cmd)
+    opts = function(_, opts)
+      return vim.tbl_deep_extend('force', opts or {}, {
+        picker = {
+          matcher = {
+            frecency = true,
+          },
+          actions = require('trouble.sources.snacks').actions,
+          win = {
+            input = {
+              keys = {
+                ['<c-t>'] = {
+                  'trouble_open',
+                  mode = { 'n', 'i' },
+                },
               },
             },
           },
         },
-      },
-    },
+      })
+    end,
     keys = {
       {
         '<leader>,',
