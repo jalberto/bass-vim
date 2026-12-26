@@ -130,7 +130,6 @@ opt.whichwrap:append('<,>,[,]') -- Wrap on these
 -- let &t_8f="\<Esc>[38;2;%lu;%lu;%lum"
 -- let &t_8b="\<Esc>[48;2;%lu;%lu;%lum"
 opt.termguicolors = true
-opt.background = 'dark'
 vim.g.enable_bold_font = 1
 opt.guifont = 'JetBrains Mono Variable 14'
 

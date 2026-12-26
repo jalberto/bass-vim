@@ -21,7 +21,7 @@ vim.opt.rtp:prepend(lazypath)
 local lazy_opts = {
   defaults = { lazy = true },
   checker = { enabled = false },
-  colorscheme = 'rose-pine',
+  colorscheme = 'jastyle',
   change_detection = {
     notify = false,
   },
@@ -73,8 +73,8 @@ lazy.setup('plugins', lazy_opts)
 
 -- Set colorscheme
 vim.opt.termguicolors = true
-vim.opt.background = 'dark'
--- vim.cmd.colorscheme('cyberdream')
+-- No fixed background: Neovim asks the terminal, so it follows light and dark.
+pcall(vim.cmd.colorscheme, 'jastyle')
 
 -- Load keymaps and autocommands after all plugins are loaded
 vim.api.nvim_create_autocmd('User', {

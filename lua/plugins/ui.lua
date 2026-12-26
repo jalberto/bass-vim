@@ -65,7 +65,6 @@ return {
         styles = { transparency = true },
         variant = 'moon',
       })
-      vim.cmd('colorscheme rose-pine')
     end,
   },
 
